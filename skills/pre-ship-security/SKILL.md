@@ -47,7 +47,7 @@ Reading the code tells you what it should do. These tell you what it does. Each 
 
 - **Protected routes, no session:** `curl -s -o /dev/null -w '%{http_code} %{size_download}\n' <url>`. A redirect with a large body is a data leak.
 - **Each guarded endpoint, both ends:** rejected without the credential *and* accepted with it. A 403 alone can be a typo.
-- **The database, with the public key:** read each non-public table; write to a row you do not own. On Supabase, InsForge or any Postgres + auto-API backend, run **`rls-audit`**.
+- **The database, with the public key:** read each non-public table; write to a row you do not own. On Supabase or any Postgres + auto-API backend, run **`rls-audit`**.
 - **Secrets in the wrong files:** scan `docs/`, `*.md`, `*.json` exports and the git history — not only source.
 - **Environment variables:** pull production and grep for trailing newlines (see `deployment`).
 - **Headers:** CSP without `'unsafe-inline'` in `script-src`, HSTS, `frame-ancestors`. Then confirm analytics still records.

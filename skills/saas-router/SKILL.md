@@ -109,7 +109,7 @@ A from-scratch SaaS runs through these phases. Each feeds the next — don't ski
 4. **Monetize** — `payments` when it's time to charge.
 5. **Polish** — `frontend-performance`, `accessibility`, `technical-seo`, `pwa` as the product matures.
 6. **Legal** — the `legal-docs` plugin (separate install) once the schema, the providers and the billing are settled: the documents are deduced from what the product actually stores and from where, so they can't be written earlier.
-7. **Ship** — `pre-ship-security` for a final security review of the finished code — plus `rls-audit` if the backend is Supabase, InsForge or another Postgres with an auto-generated API — then `deployment` for CI/CD, monitoring, and rollback.
+7. **Ship** — `pre-ship-security` for a final security review of the finished code — plus `rls-audit` if the backend is Supabase or another Postgres with an auto-generated API — then `deployment` for CI/CD, monitoring, and rollback.
 
 **Field notes.** Most skills carry a `references/field-notes.md`: failures from production apps that passed build, lint and tests, each with symptom, cause and how to check for it. When a specialist skill is active and the work is about to ship, read its field notes.
 

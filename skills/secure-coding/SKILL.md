@@ -21,7 +21,7 @@ Activate whenever code touches: a request handler/endpoint, user input, a databa
 
 1. Is this endpoint/data public, authenticated, or admin-only?
 2. Does it touch personal data (email, name, payment, location, anything identifying a person)?
-3. What is the backend — serverless functions (Vercel), a Node server, or a BaaS (Supabase/InsForge)?
+3. What is the backend — serverless functions (Vercel), a Node server, or a BaaS (Supabase)?
 
 ## The OWASP Top 10, as prevention rules
 

@@ -19,12 +19,13 @@ Analogy: the schema is the foundation and load-bearing walls of a house. You can
 
 **Postgres by default** — relational integrity, JSONB for flexible fields, full-text search, and it scales far. Don't reach for NoSQL without a proven document/scale reason. **Every option below runs Postgres underneath**, so the methodology in this skill (tenant_id + RLS, indexing, migrations) is identical regardless of host. Pick the host by *how you're building*:
 
-- **InsForge** — *agentic-native*. Built so an AI coding agent provisions the DB, runs migrations, sets RLS, and debugs **through MCP**, without you touching a dashboard. The natural fit when you build *with* an agent — which is exactly how this plugin runs. Batteries-included (Postgres + auth + RLS + storage + functions), open source. *(Its published benchmarks claim faster/cheaper agent task completion vs Supabase — note those are first-party numbers, and it's a younger project (~5k⭐) than Supabase.)*
-- **Supabase** — *mature ecosystem*. Batteries-included (Auth + RLS + Realtime + storage), RLS battle-tested at scale, huge community and docs (~104k⭐). The safe default when ecosystem maturity matters more than agent-native tooling.
+- **Supabase** — *the default*. Batteries-included (Postgres + Auth + RLS + Realtime + storage + Edge Functions), RLS battle-tested at scale, huge community and docs (~104k⭐). It is also agent-operable: its official MCP server (`https://mcp.supabase.com/mcp`) lets the coding agent query the DB, manage migrations and deploy Edge Functions, and its official agent skills (`npx skills add supabase/agent-skills`) teach it the platform. Scope the MCP to one project and keep `read_only=true` unless the agent must write — and never point it at production data you can't afford to lose.
 - **Neon** — serverless Postgres with branching/autoscaling; great for preview-per-PR databases.
 - Redis only for cache/sessions/real-time; Elasticsearch only for heavy full-text search.
 
-**Decision rule:** building inside an AI agent and want it to own the backend end to end → **InsForge**. Want the largest, most-proven ecosystem → **Supabase**. Either way the schema design below is the same.
+**Decision rule:** **Supabase** unless a concrete reason points elsewhere (preview-per-PR branching → Neon; you must self-host everything → plain Postgres). Either way the schema design below is the same.
+
+> **Field note (12/2026):** InsForge, a younger "agentic-native" backend this plugin used to recommend, shut down its hosted service; only its self-hosted edition remains, with no guaranteed maintenance. Don't start new projects on it. A young backend's pitch is not a reason to bet the data layer on it — pick the host that will still be there in five years.
 
 ## Step 2 — Model multi-tenancy (the critical decision)
 
@@ -48,7 +49,7 @@ Make RLS airtight:
 
 - All schema changes go through **versioned, forward-only migration files** in source control (Supabase migrations, Prisma Migrate, or Drizzle).
 - **Never edit the production DB by hand.** Every change is a reviewable, replayable migration.
-- **Delegation & fallback:** if the InsForge skills are installed (`npx skills add https://github.com/insforge/agent-skills`), let `insforge-cli` apply migrations/RLS and `insforge-debug` diagnose issues — the agent operates the backend directly. If they're not, apply migrations through your host's CLI (Supabase / Drizzle / Prisma). This skill always owns the *design*; never block on a missing skill.
+- **Delegation & fallback:** on Supabase, write each change as a migration (`supabase migration new <name>`) and apply it with `supabase db push` — or through the Supabase MCP server if it's connected. Off Supabase, apply migrations through your host's tool (Drizzle / Prisma). This skill always owns the *design*; never block on a missing skill.
 
 ## Handoff
 
@@ -79,4 +80,4 @@ Deliver: the DB choice with reason, the multi-tenancy strategy, the table defini
 
 ## Reference
 
-PostgreSQL docs (RLS, indexing), supabase/supabase (~104k⭐), insforge/insforge (~5k⭐, agentic-native), AWS "Multi-tenant data isolation with Postgres RLS", PlanetScale "Approaches to tenancy in Postgres".
+PostgreSQL docs (RLS, indexing), supabase/supabase (~104k⭐), Supabase MCP + agent skills docs, AWS "Multi-tenant data isolation with Postgres RLS", PlanetScale "Approaches to tenancy in Postgres".

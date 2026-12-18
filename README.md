@@ -1,6 +1,6 @@
 # saas-builder — multi-CLI agent plugin to build a complete, secure SaaS
 
-[![Version](https://img.shields.io/badge/version-2.8.1-blue.svg)](https://github.com/MartinOlivero/saas-builder)
+[![Version](https://img.shields.io/badge/version-2.9.0-blue.svg)](https://github.com/MartinOlivero/saas-builder)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![CLIs](https://img.shields.io/badge/CLIs-Claude%20Code%20·%20OpenCode%20·%20Gemini%20·%20Codex%20·%20Copilot-purple.svg)](#installation--works-across-cli-agents)
 
@@ -54,7 +54,7 @@ If your setup already nails security and testing but has a hole in product desig
 | Product discovery & MVP scoping | `██████████` | — |
 | Architecture & system design | `██████████` | — |
 | UI/UX & design system | `██████████` | sharper with `ui-ux-pro-max` |
-| Backend — API, data modeling, auth, multi-tenancy | `██████████` | InsForge / Supabase |
+| Backend — API, data modeling, auth, multi-tenancy | `██████████` | Supabase |
 | Integrations & AI inside the product | `██████████` | — |
 | Applied security — *prevention while building* | `██████████` | — |
 | Payments & monetization | `██████████` | Stripe MCP |
@@ -217,7 +217,7 @@ The **router never lets Claude write code or design blindly.** It triages first 
 | --- | --- | --- |
 | **`secure-coding`** | writing any endpoint/input/data write, "is this secure?", "rate limit" | OWASP Top 10 as *prevention* rules, input validation, mass-assignment guard, secrets hygiene, GDPR basics — baked in as you build. |
 | **`payments`** | "add Stripe", "subscriptions", "pricing", "billing" | Correct Stripe flow (Checkout → webhook → fulfill), customer portal, idempotent fulfillment, subscription lifecycle (trial, grace, resubscribe), notes for Mercado Pago, sane pricing tiers. |
-| **`rls-audit`** | "audit my RLS", "is my database exposed?", "can users see each other's data?" | For Supabase / InsForge / Postgres + auto-API: you declare what each table is meant to expose, it reads the live policies, grants, views and functions, and proves every gap from outside with the public key. |
+| **`rls-audit`** | "audit my RLS", "is my database exposed?", "can users see each other's data?" | For Supabase / Postgres + auto-API: you declare what each table is meant to expose, it reads the live policies, grants, views and functions, and proves every gap from outside with the public key. |
 
 **Polish & ship**
 
@@ -336,19 +336,19 @@ Each skill encodes methodology from authoritative, community-validated sources:
 | `architecture-primer` | [System Design Primer](https://github.com/donnemartin/system-design-primer) (~352k⭐) |
 | `product-discovery` | Design Sprint, Lean Startup |
 | `api-design` | [microsoft/api-guidelines](https://github.com/microsoft/api-guidelines) (~23k⭐), Stripe API + idempotency docs, [zod](https://github.com/colinhacks/zod) (~43k⭐) |
-| `data-modeling` | PostgreSQL RLS docs, [supabase](https://github.com/supabase/supabase) (~104k⭐), [insforge](https://github.com/insforge/insforge) (~5k⭐, agentic-native), AWS + PlanetScale multi-tenancy guides |
-| `auth` | InsForge Auth (agentic-native), [Better Auth](https://github.com/better-auth/better-auth) (~28k⭐), [Auth.js](https://github.com/nextauthjs/next-auth) (~28k⭐), Clerk, Supabase Auth |
+| `data-modeling` | PostgreSQL RLS docs, [supabase](https://github.com/supabase/supabase) (~104k⭐), Supabase MCP + agent skills, AWS + PlanetScale multi-tenancy guides |
+| `auth` | [Better Auth](https://github.com/better-auth/better-auth) (~28k⭐), [Auth.js](https://github.com/nextauthjs/next-auth) (~28k⭐), Clerk, Supabase Auth |
 | `multi-tenancy`, `rls-audit` | PostgreSQL docs (Row Security Policies, `security_invoker`, default and column privileges), Supabase RLS and Data API hardening guides, AWS multi-tenant RLS guide — plus field notes from production |
 | `integrations` | Provider API references verified against real responses, RFC 8058 (one-click unsubscribe), Stripe webhook best practices |
 | `ai-features` | Provider docs for tool use, structured outputs, prompt caching and usage reporting — plus field notes from production |
 | `secure-coding` | [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries) (~29k⭐), OWASP Top 10:2021, [GDPR.eu](https://gdpr.eu), [gitleaks](https://github.com/gitleaks/gitleaks) (~18k⭐) |
 | `pre-ship-security` | OWASP Cheat Sheet Series (~29k⭐), `npm audit`, [gitleaks](https://github.com/gitleaks/gitleaks) (~18k⭐), Helmet; escalates to Semgrep/CodeQL, Trail of Bits, testing-handbook |
-| `payments` | [stripe-samples](https://github.com/stripe-samples), Stripe Customer Portal docs, Stripe MCP, InsForge Stripe integration (agentic-native) |
+| `payments` | [stripe-samples](https://github.com/stripe-samples), Stripe Customer Portal docs, Stripe MCP, Supabase Edge Functions for the webhook |
 | `frontend-performance` | [GoogleChrome/web-vitals](https://github.com/GoogleChrome/web-vitals) (~8.5k⭐), web.dev, Vite build docs |
 | `accessibility` | [w3c/wcag](https://github.com/w3c/wcag) 2.2, [axe-core](https://github.com/dequelabs/axe-core) (~7k⭐), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (~27k⭐) |
 | `technical-seo` | Google Search Central, react-helmet-async, [vite-ssg](https://github.com/antfu-collective/vite-ssg) |
 | `pwa` | [vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) (~4k⭐), [Workbox](https://github.com/GoogleChrome/workbox) (~13k⭐), [expo/skills](https://github.com/expo/skills) (native) |
-| `deployment` | GitHub Actions + Vercel docs, [sentry-javascript](https://github.com/getsentry/sentry-javascript) (~8.5k⭐), InsForge deploy (agentic-native, via `insforge-cli`) |
+| `deployment` | GitHub Actions + Vercel docs, [sentry-javascript](https://github.com/getsentry/sentry-javascript) (~8.5k⭐), Supabase CLI |
 | `ui-design` | [style-dictionary](https://github.com/style-dictionary/style-dictionary) (~4.7k⭐), Tailwind v4, [motion](https://github.com/motiondivision/motion) (~32k⭐) |
 | `design-taste-frontend`, `image-to-code` | [leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) — taste-skill **v2**, vendored with attribution |
 
